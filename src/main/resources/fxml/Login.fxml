@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" prefHeight="424.0" prefWidth="602.0" spacing="20" style="-fx-background-color: #f4f7fa; -fx-padding: 30px; -fx-font-family: 'Arial', sans-serif;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ProyectoFinalDAM.biblioteca.controlador.LoginController">
+
+	<!-- Título con Icono -->
+	<HBox alignment="CENTER_RIGHT" spacing="10">
+		<ImageView fitHeight="84.0" fitWidth="82.0" pickOnBounds="true" preserveRatio="true">
+			<image>
+				<Image url="@../imagenes/libro.png" />
+			</image>
+		</ImageView>
+		<Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;" text="Biblioteca" />
+		<VBox alignment="TOP_RIGHT" prefHeight="82.0" prefWidth="159.0" />
+	</HBox>
+
+	<HBox prefHeight="100.0" prefWidth="200.0">
+		<children>
+			<VBox fillWidth="false" minWidth="297.0" prefHeight="150.0" prefWidth="297.0" spacing="10">
+				<children>
+					<!-- Correo Electrónico -->
+					<VBox alignment="CENTER_LEFT" fillWidth="false" prefHeight="63.0" prefWidth="279.0" spacing="5">
+						<Label style="-fx-font-size: 16px; -fx-text-fill: #333; -fx-font-weight: bold;" text="Correo Electrónico:" />
+						<HBox alignment="CENTER_LEFT" fillHeight="false">
+							<TextField fx:id="txtUsuario" prefHeight="38.0" prefWidth="284.0" promptText="Introduce tu email" style="-fx-font-size: 14px; -fx-background-color: #ffffff;                                                -fx-border-radius: 5px; -fx-border-color: #ddd;                                                -fx-padding: 10px 15px; -fx-min-width: 250px; -fx-pref-width: 250px;" />
+						</HBox>
+					</VBox>
+
+					<!-- Contraseña -->
+					<VBox alignment="CENTER_LEFT" fillWidth="false" minWidth="160.0" prefHeight="63.0" prefWidth="290.0" spacing="5">
+						<Label style="-fx-font-size: 16px; -fx-text-fill: #333; -fx-font-weight: bold;" text="Contraseña:" />
+						<HBox alignment="CENTER_LEFT" prefWidth="399.0" spacing="10">
+							<PasswordField fx:id="txtPassword" promptText="Introduce tu contraseña" style="-fx-font-size: 14px; -fx-background-color: #ffffff;                                                   -fx-border-radius: 5px; -fx-border-color: #ddd;                                                   -fx-padding: 10px 15px; -fx-min-width: 250px; -fx-pref-width: 250px;" />
+							<ImageView fx:id="imgPassword" fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+								<image>
+									<Image url="@../imagenes/ojo.png" />
+								</image>
+							</ImageView>
+						</HBox>
+					</VBox>
+					<Label fx:id="mostrarPassword" />
+				</children>
+			</VBox>
+			<VBox prefHeight="150.0" prefWidth="144.0">
+				<children>
+					<ImageView fitHeight="150.0" fitWidth="147.0" pickOnBounds="true" preserveRatio="true">
+						<image>
+							<Image url="@../imagenes/Biblioteca_vector.png" />
+						</image>
+					</ImageView>
+				</children>
+			</VBox>
+		</children>
+	</HBox>
+
+	<!-- Botones con Nemónicos -->
+	<HBox alignment="CENTER" spacing="40" style="-fx-padding: 20px;">
+		<Button fx:id="btnIniciarSesion" mnemonicParsing="true" onAction="#login" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16px;                         -fx-padding: 12px 25px; -fx-background-radius: 5px;" text="_Iniciar Sesión">
+			<font>
+				<Font name="Arial Nova Cond Light" size="12.0" />
+			</font>
+		</Button>
+		<Button fx:id="btnRegistrar" mnemonicParsing="true" onAction="#abrirModalRegistro" style="-fx-background-color: #f1f1f1; -fx-text-fill: #333; -fx-font-size: 16px;                         -fx-padding: 12px 25px; -fx-background-radius: 5px;" text="_Registrarse">
+			<font>
+				<Font name="Arial Nova Cond Light" size="12.0" />
+			</font>
+		</Button>
+	</HBox>
+
+</VBox>

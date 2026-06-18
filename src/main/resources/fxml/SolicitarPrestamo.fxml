@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" prefHeight="451.0" prefWidth="384.0" spacing="15" style="-fx-background-color: #f4f7fa; -fx-padding: 30px; -fx-font-family: 'Arial', sans-serif;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ProyectoFinalDAM.biblioteca.controlador.SolicitarPrestamoController">
+   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0">
+      <children>
+          <!-- Título -->
+          <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #4CAF50;" text="Solicitar Préstamo:" />
+         <ImageView fitHeight="65.0" fitWidth="63.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../imagenes/shakespeare.png" />
+            </image>
+         </ImageView>
+         <VBox prefHeight="73.0" prefWidth="32.0" />
+      </children>
+   </HBox>
+
+    <!-- Contenido Principal -->
+    <VBox alignment="CENTER_LEFT" spacing="15">
+
+        <!-- Selección de Título -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label prefHeight="16.0" prefWidth="139.0" style="-fx-font-size: 14px; -fx-text-fill: #333; -fx-font-weight: bold;" text="Título del libro:" />
+            <ComboBox fx:id="cmbTitulos" prefHeight="23.0" prefWidth="221.0" />
+        </HBox>
+
+        <!-- Información del Libro y Imagen -->
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <!-- Grid con Información del Libro -->
+            <GridPane hgap="15" pickOnBounds="false" prefHeight="100.0" prefWidth="256.0" vgap="5">
+
+                <Label text="Autor:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label fx:id="autor" prefWidth="200.0" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Género:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Label fx:id="genero" prefWidth="200.0" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <Label text="Año de Publicación:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Label fx:id="añoPublicacion" prefWidth="200.0" style="-fx-font-weight: bold;" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                <!-- Column and Row Constraints for the Grid -->
+                <columnConstraints>
+                    <ColumnConstraints maxWidth="138.0" minWidth="79.0" prefWidth="118.0" />
+                    <ColumnConstraints maxWidth="162.0" minWidth="70.0" prefWidth="90.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                    <RowConstraints />
+                </rowConstraints>
+            </GridPane>
+
+            <!-- Imagen (se ajusta automáticamente) -->
+            <ImageView fitHeight="100.0" fitWidth="153.0" preserveRatio="true">
+                <image>
+                    <Image url="@../imagenes/persona.png" />
+                </image>
+            </ImageView>
+        </HBox>
+
+        <!-- Disponibilidad del Ejemplar -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #333; -fx-font-weight: bold;" text="Disponibilidad:" />
+            <Label fx:id="estado" style="-fx-font-size: 14px;" />
+        </HBox>
+
+        <!-- Fecha de Devolución -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label style="-fx-font-size: 14px; -fx-text-fill: #333; -fx-font-weight: bold;" text="Fecha de devolución:" />
+            <Label fx:id="fechaDevolucion" />
+        </HBox>
+
+    </VBox>
+
+    <!-- Botones alineados en los extremos -->
+    <HBox alignment="CENTER" spacing="20">
+        <HBox alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+            <Button mnemonicParsing="true" onAction="#GenerarPrestamo" prefHeight="56.0" prefWidth="179.0" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 5px;" text="_Solicitar Préstamo" />
+        </HBox>
+
+        <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+            <Button fx:id="cerrarBtn" mnemonicParsing="true" onAction="#cerrar" prefHeight="52.0" prefWidth="136.0" style="-fx-background-color: #FF6666; -fx-text-fill: white; -fx-font-size: 14px; -fx-background-radius: 5px;" text="_Cancelar" />
+        </HBox>
+    </HBox>
+
+</VBox>

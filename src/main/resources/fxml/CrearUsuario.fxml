@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" fillWidth="false" prefHeight="435.0"
+	prefWidth="486.0" xmlns="http://javafx.com/javafx/25"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="com.ProyectoFinalDAM.biblioteca.controlador.CrearUsuarioController">
+
+	<!-- Encabezado -->
+	<HBox alignment="CENTER_RIGHT" fillHeight="false"
+		prefHeight="80.0" prefWidth="450.0">
+		<Label style="-fx-font-weight: bold;"
+			text="Registro de Usuario:" textFill="#4caf50">
+			<font>
+				<Font size="28.0" />
+			</font>
+			<HBox.margin>
+				<Insets left="10.0" top="10.0" />
+			</HBox.margin>
+			<padding>
+				<Insets right="15.0" />
+			</padding>
+		</Label>
+		<VBox alignment="TOP_RIGHT" prefHeight="200.0" prefWidth="100.0" />
+	</HBox>
+
+	<!-- Formulario -->
+	<VBox alignment="CENTER" fillWidth="false" prefWidth="450.0">
+		<Label style="-fx-font-weight: bold;"
+			text="Ingrese los detalles:" textFill="#4caf50">
+			<font>
+				<Font size="20.0" />
+			</font>
+			<VBox.margin>
+				<Insets left="20.0" top="10.0" />
+			</VBox.margin>
+		</Label>
+
+		<HBox fillHeight="false" prefHeight="126.0" prefWidth="450.0"
+			spacing="15.0">
+
+			<!-- Columna izquierda: Nombre y Apellido -->
+			<VBox fillWidth="false" prefHeight="117.0" prefWidth="215.0">
+				<Label style="-fx-font-weight: bold;" text="Nombre:">
+					<font>
+						<Font size="16.0" />
+					</font>
+					<VBox.margin>
+						<Insets left="20.0" top="10.0" />
+					</VBox.margin>
+				</Label>
+				<TextField fx:id="txtNombre" prefWidth="180.0"
+					promptText="Ingrese el nombre">
+					<VBox.margin>
+						<Insets left="20.0" top="5.0" />
+					</VBox.margin>
+				</TextField>
+
+				<Label style="-fx-font-weight: bold;" text="Apellido:">
+					<font>
+						<Font size="16.0" />
+					</font>
+					<VBox.margin>
+						<Insets left="20.0" top="10.0" />
+					</VBox.margin>
+				</Label>
+				<TextField fx:id="txtApellido" prefWidth="180.0"
+					promptText="Ingrese el apellido">
+					<VBox.margin>
+						<Insets left="20.0" top="5.0" />
+					</VBox.margin>
+				</TextField>
+			</VBox>
+
+			<!-- Columna derecha: Correo y Contraseña -->
+			<VBox fillWidth="false" prefHeight="117.0" prefWidth="215.0">
+				<Label style="-fx-font-weight: bold;"
+					text="Correo Electrónico:">
+					<font>
+						<Font size="16.0" />
+					</font>
+					<VBox.margin>
+						<Insets left="20.0" top="10.0" />
+					</VBox.margin>
+				</Label>
+				<TextField fx:id="txtCorreo" prefWidth="180.0"
+					promptText="Ingrese el correo">
+					<VBox.margin>
+						<Insets left="20.0" top="5.0" />
+					</VBox.margin>
+				</TextField>
+
+				<Label style="-fx-font-weight: bold;" text="Contraseña:">
+					<font>
+						<Font size="16.0" />
+					</font>
+					<VBox.margin>
+						<Insets left="20.0" top="10.0" />
+					</VBox.margin>
+				</Label>
+				<!-- PasswordField + ojo -->
+				<HBox spacing="6" prefHeight="25.0">
+					<PasswordField fx:id="txtContraseña"
+						prefWidth="158.0" promptText="Ingrese la contraseña">
+						<HBox.margin>
+							<Insets left="20.0" />
+						</HBox.margin>
+					</PasswordField>
+					<ImageView fx:id="imgOjo" fitHeight="20.0"
+						fitWidth="22.0" pickOnBounds="true" preserveRatio="true"
+						style="-fx-cursor: hand;">
+						<image>
+							<Image url="@../imagenes/ojo.png" />
+						</image>
+					</ImageView>
+					<VBox.margin>
+						<Insets top="5.0" />
+					</VBox.margin>
+				</HBox>
+				<!-- Label texto plano -->
+				<Label fx:id="lblMostrarContraseña"
+					style="-fx-font-size: 11px; -fx-text-fill: #888;">
+					<VBox.margin>
+						<Insets left="20.0" />
+					</VBox.margin>
+				</Label>
+			</VBox>
+		</HBox>
+
+		<!-- Rol -->
+		<HBox fillHeight="false" prefHeight="50.0" spacing="15.0">
+			<VBox fillWidth="false" prefHeight="50.0" prefWidth="215.0">
+				<Label style="-fx-font-weight: bold;" text="Rol:">
+					<font>
+						<Font size="16.0" />
+					</font>
+					<VBox.margin>
+						<Insets left="20.0" top="10.0" />
+					</VBox.margin>
+				</Label>
+				<ComboBox fx:id="cmbRol" prefWidth="180.0">
+					<VBox.margin>
+						<Insets left="20.0" top="5.0" />
+					</VBox.margin>
+				</ComboBox>
+			</VBox>
+		</HBox>
+	</VBox>
+
+	<!-- Botones -->
+	<HBox prefHeight="90.0" prefWidth="450.0">
+		<VBox alignment="CENTER_LEFT" prefHeight="89.0" prefWidth="219.0">
+			<Button mnemonicParsing="true" onAction="#CrearUsuario"
+				style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 12px 25px; -fx-background-radius: 5px;"
+				text="_Guardar">
+				<VBox.margin>
+					<Insets left="30.0" />
+				</VBox.margin>
+			</Button>
+		</VBox>
+		<VBox alignment="CENTER_RIGHT" prefHeight="72.0"
+			prefWidth="234.0">
+			<Button fx:id="cerrarBtn" mnemonicParsing="true"
+				onAction="#Cerrar"
+				style="-fx-background-color: #FF6666; -fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 12px 25px; -fx-background-radius: 5px;"
+				text="_Salir">
+				<VBox.margin>
+					<Insets right="30.0" />
+				</VBox.margin>
+			</Button>
+		</VBox>
+	</HBox>
+
+	<padding>
+		<Insets top="20.0" />
+	</padding>
+</VBox>

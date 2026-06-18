@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+	xmlns:fx="http://javafx.com/fxml/1"
+	fx:controller="com.ProyectoFinalDAM.biblioteca.controlador.MenuLectorController">
+
+	<AnchorPane prefHeight="400.0" prefWidth="600.0"
+		style="-fx-background-color:linear-gradient(to bottom,#f5f7fa,#e4e7eb);">
+		<HBox prefHeight="60.0" prefWidth="600.0" alignment="CENTER_LEFT"
+			style="-fx-background-color:#4caf50;">
+			<Button fx:id="btnMenu" text="☰"
+				style="-fx-background-color:transparent;-fx-text-fill:white;-fx-font-size:28px;-fx-cursor:hand;" />
+			<Label text="Biblioteca" textFill="WHITE"
+				style="-fx-font-size:22px;-fx-font-weight:bold;">
+				<HBox.margin>
+					<Insets left="15.0" />
+				</HBox.margin>
+			</Label>
+		</HBox>
+		<VBox alignment="CENTER" layoutY="70.0" prefWidth="600.0"
+			spacing="20.0">
+			<HBox alignment="CENTER">
+				<Label text="Bienvenido:" textFill="#4caf50"
+					style="-fx-font-size:34px;-fx-font-weight:bold;" />
+				<Label fx:id="nombre" textFill="#4caf50"
+					style="-fx-font-size:32px;">
+					<HBox.margin>
+						<Insets left="10.0" />
+					</HBox.margin>
+				</Label>
+			</HBox>
+			<Label fx:id="lblRetraso"
+				text="Tienes libros con devolución vencida" textFill="white"
+				visible="false"
+				style="-fx-background-color:#e53935;-fx-font-size:13px;-fx-font-weight:bold;-fx-background-radius:6px;-fx-padding:8 16;">
+				<VBox.margin>
+					<Insets top="5.0" />
+				</VBox.margin>
+			</Label>
+			<ImageView fitHeight="250.0" preserveRatio="true">
+				<image>
+					<Image url="@../imagenes/lectorMenu.png" />
+				</image>
+			</ImageView>
+		</VBox>
+	</AnchorPane>
+
+	<VBox fx:id="menuLateral" alignment="TOP_CENTER" prefWidth="250.0"
+		maxWidth="250.0" minWidth="250.0" spacing="10.0" translateX="-250.0"
+		visible="false" StackPane.alignment="TOP_LEFT"
+		style="-fx-background-color:#1f1f1f;-fx-effect:dropshadow(gaussian,rgba(0,0,0,0.45),20,0.2,4,0);">
+		<padding>
+			<Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+		</padding>
+		<HBox alignment="CENTER_RIGHT">
+			<Button fx:id="btnCerrarMenu" text="✕"
+				style="-fx-background-color:#3a3a3a;-fx-text-fill:white;-fx-font-size:16px;-fx-font-weight:bold;-fx-background-radius:6px;-fx-min-width:36px;-fx-min-height:36px;-fx-max-width:36px;-fx-max-height:36px;-fx-cursor:hand;" />
+		</HBox>
+		<Label text=""
+			style="-fx-border-color:#3a3a3a;-fx-border-width:0 0 1 0;-fx-pref-width:220;" />
+		<Button fx:id="btnModificarUsuario" text="Modificar Usuario"
+			style="-fx-background-color:#2d2d2d;-fx-text-fill:white;-fx-font-size:15px;-fx-font-weight:bold;-fx-background-radius:10px;-fx-padding:14 20;-fx-pref-width:220;-fx-cursor:hand;" />
+		<Button fx:id="btnSolicitarPrestamo" text="Solicitar Préstamo"
+			style="-fx-background-color:#2d2d2d;-fx-text-fill:white;-fx-font-size:15px;-fx-font-weight:bold;-fx-background-radius:10px;-fx-padding:14 20;-fx-pref-width:220;-fx-cursor:hand;" />
+		<Button fx:id="btnProrrogarPrestamo" text="Prorrogar Préstamo"
+			style="-fx-background-color:#2d2d2d;-fx-text-fill:white;-fx-font-size:15px;-fx-font-weight:bold;-fx-background-radius:10px;-fx-padding:14 20;-fx-pref-width:220;-fx-cursor:hand;" />
+		<Button fx:id="btnDevolverLibro" text="Devolver Libro"
+			style="-fx-background-color:#2d2d2d;-fx-text-fill:white;-fx-font-size:15px;-fx-font-weight:bold;-fx-background-radius:10px;-fx-padding:14 20;-fx-pref-width:220;-fx-cursor:hand;" />
+		<Button fx:id="btnCerrarSesion" text="Cerrar Sesión"
+			style="-fx-background-color:#ff9800;-fx-text-fill:white;-fx-font-size:15px;-fx-font-weight:bold;-fx-background-radius:10px;-fx-padding:14 20;-fx-pref-width:220;-fx-cursor:hand;"
+			onAction="#cerrarSesion" />
+		<Button fx:id="btnCerrarApp" text="Cerrar Aplicación"
+			style="-fx-background-color:#f44336;-fx-text-fill:white;-fx-font-size:15px;-fx-font-weight:bold;-fx-background-radius:10px;-fx-padding:14 20;-fx-pref-width:220;-fx-cursor:hand;" />
+	</VBox>
+
+</StackPane>

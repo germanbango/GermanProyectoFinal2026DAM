@@ -1,0 +1,143 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="LibrosAlquilados" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="f4f3306d-83ed-4cb9-8023-7fb976eeb00d">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LibreriaBD.jrdax"/>
+	<query language="SQL"><![CDATA[SELECT
+    l.titulo AS titulo,
+    l.autor AS autor,
+    CONCAT(u.nombre, ' ', u.apellido) AS lector,
+    u.correo_electronico AS correo,
+    p.fecha_prestamo AS fecha_prestamo,
+    p.fecha_devolucion AS fecha_devolucion,
+    CASE
+        WHEN p.prorrogado = b'1' THEN 'Sí'
+        ELSE 'No'
+    END AS prorrogado,
+    CASE
+        WHEN e.estado = b'0' AND p.fecha_devolucion < CURDATE() THEN 'VENCIDO'
+        WHEN e.estado = b'0' THEN 'En préstamo'
+        ELSE 'Devuelto'
+    END AS estado_prestamo
+FROM ejemplares e
+INNER JOIN prestamos p ON e.id_prestamo = p.id
+INNER JOIN usuarios u ON p.id_lector = u.id
+INNER JOIN libros l ON e.id_libro = l.id
+ORDER BY
+    l.titulo ASC,
+    p.fecha_devolucion ASC;]]></query>
+	<field name="titulo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.label" value="titulo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="libros"/>
+	</field>
+	<field name="autor" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="autor"/>
+		<property name="com.jaspersoft.studio.field.label" value="autor"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="libros"/>
+	</field>
+	<field name="lector" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="lector"/>
+		<property name="com.jaspersoft.studio.field.label" value="lector"/>
+	</field>
+	<field name="correo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="correo_electronico"/>
+		<property name="com.jaspersoft.studio.field.label" value="correo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="usuarios"/>
+	</field>
+	<field name="fecha_prestamo" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_prestamo"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_prestamo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="prestamos"/>
+	</field>
+	<field name="fecha_devolucion" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_devolucion"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_devolucion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="prestamos"/>
+	</field>
+	<field name="prorrogado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="prorrogado"/>
+		<property name="com.jaspersoft.studio.field.label" value="prorrogado"/>
+	</field>
+	<field name="estado_prestamo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado_prestamo"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado_prestamo"/>
+	</field>
+	<group name="Group1">
+		<expression><![CDATA[$F{titulo}]]></expression>
+		<groupHeader>
+			<band height="70">
+				<element kind="textField" uuid="5ed05b27-d1ce-4144-9333-76902661aa66" x="475" y="40" width="100" height="30">
+					<expression><![CDATA[$F{titulo}]]></expression>
+				</element>
+				<element kind="line" uuid="f3e5a44e-4f34-4f5f-8d5c-1f70472bcc73" positionType="FixRelativeToBottom" x="0" y="55" width="555" height="1"/>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="50"/>
+		</groupFooter>
+	</group>
+	<background/>
+	<title height="72">
+		<element kind="frame" uuid="f02a6fe3-4c97-4312-b74c-cb5f5afa7745" mode="Opaque" x="-20" y="-20" width="595" height="92" backcolor="#006699">
+			<element kind="staticText" uuid="b1c809a2-fbe1-4cc2-9706-f38a528074b1" x="20" y="20" width="234" height="43" forecolor="#FFFFFF" fontSize="34.0" bold="true">
+				<text><![CDATA[Bilblioteca]]></text>
+			</element>
+			<element kind="staticText" uuid="384ba471-d760-4a7a-8341-c7ad8b6ec5a6" x="310" y="36" width="244" height="20" forecolor="#FFFFFF" fontSize="14.0" bold="false" hTextAlign="Right">
+				<text><![CDATA[lista de libros alquilados y por quien]]></text>
+			</element>
+		</element>
+	</title>
+	<pageHeader height="13"/>
+	<columnHeader height="40">
+		<element kind="line" uuid="c9f0ab89-18ea-451d-a7a7-01eec87bf0be" x="-20" y="20" width="595" height="1" forecolor="#666666"/>
+		<element kind="staticText" uuid="617e3b44-62d6-424d-88e0-11de5664dbdc" mode="Opaque" x="10" y="0" width="69" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[lector]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf3d1ac2-5870-4b86-b55c-e0491398b7ea"/>
+		</element>
+		<element kind="staticText" uuid="9326221f-3afb-495b-9cee-9f98fb0b8876" mode="Opaque" x="83" y="0" width="117" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[fecha prestamo]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="48aae220-ec41-40e4-b8d0-c85514b9058c"/>
+		</element>
+		<element kind="staticText" uuid="145146bf-529f-49fb-998a-a1f93df5f41b" mode="Opaque" x="200" y="0" width="130" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[fecha devolucion]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="425b2168-1999-4411-8f07-c82bddd79044"/>
+		</element>
+		<element kind="staticText" uuid="9d51187d-60db-4a6f-80d7-a9ac7b3f4dff" mode="Opaque" x="330" y="0" width="100" height="20" forecolor="#006699" backcolor="#E6E6E6" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[prorrogado]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ffc1a4b3-2b73-48d0-bc03-44b13ffcd31e"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="29">
+			<element kind="textField" uuid="6f34bdd9-5dc5-4872-9083-7c33fb08c4d3" x="-10" y="0" width="69" height="20" fontSize="14.0" textAdjust="StretchHeight">
+				<expression><![CDATA[$F{lector}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf3d1ac2-5870-4b86-b55c-e0491398b7ea"/>
+			</element>
+			<element kind="textField" uuid="3dc1808c-8473-48f0-ae24-13b8b662533e" x="90" y="0" width="117" height="20" fontSize="14.0" textAdjust="StretchHeight">
+				<expression><![CDATA[$F{fecha_prestamo}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="48aae220-ec41-40e4-b8d0-c85514b9058c"/>
+			</element>
+			<element kind="textField" uuid="41eeaf80-fb77-4ad8-8e4b-1cd40ff5cad5" x="200" y="-1" width="130" height="20" fontSize="14.0" textAdjust="StretchHeight">
+				<expression><![CDATA[$F{fecha_devolucion}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="425b2168-1999-4411-8f07-c82bddd79044"/>
+			</element>
+			<element kind="textField" uuid="cb0a81a8-7884-42ec-8666-3b34c7f05d1a" x="340" y="0" width="90" height="20" fontSize="14.0" textAdjust="StretchHeight">
+				<expression><![CDATA[$F{prorrogado}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ffc1a4b3-2b73-48d0-bc03-44b13ffcd31e"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter/>
+	<pageFooter height="17">
+		<element kind="textField" uuid="e48b8d2f-ec60-4022-a2cc-2f17968fbb74" mode="Opaque" x="0" y="4" width="515" height="13" backcolor="#E6E6E6" hTextAlign="Right">
+			<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+		</element>
+		<element kind="textField" uuid="e8e2c35b-7522-45bb-b6ab-2fcf00876528" mode="Opaque" x="515" y="4" width="40" height="13" backcolor="#E6E6E6" evaluationTime="Report">
+			<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="bc7a7509-0864-4636-8d5b-a0121d34a9d0" x="0" y="4" width="100" height="13" pattern="EEEEE dd MMMMM yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageFooter>
+	<summary/>
+</jasperReport>
